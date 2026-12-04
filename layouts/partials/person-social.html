@@ -1,0 +1,67 @@
+{{ $github := trim (.Params.github | default "") " " }}
+{{ $linkedin := trim (.Params.linkedin | default "") " " }}
+{{ $twitter := trim (.Params.twitter | default "") " " }}
+{{ $bluesky := trim (.Params.bluesky | default "") " " }}
+{{ $scholar := trim (.Params.scholar | default "") " " }}
+{{ $orcid := trim (.Params.orcid | default "") " " }}
+{{ $website := trim (.Params.website | default "") " " }}
+{{ $email := trim (.Params.email | default "") " " }}
+
+{{ $hasGithub := and $github (ne (lower $github) "n/a") (ne (lower $github) "none") }}
+{{ $hasLinkedin := and $linkedin (ne (lower $linkedin) "n/a") (ne (lower $linkedin) "none") }}
+{{ $hasTwitter := and $twitter (ne (lower $twitter) "n/a") (ne (lower $twitter) "none") }}
+{{ $hasBluesky := and $bluesky (ne (lower $bluesky) "n/a") (ne (lower $bluesky) "none") }}
+{{ $hasScholar := and $scholar (ne (lower $scholar) "n/a") (ne (lower $scholar) "none") }}
+{{ $hasOrcid := and $orcid (ne (lower $orcid) "n/a") (ne (lower $orcid) "none") }}
+{{ $hasWebsite := and $website (ne (lower $website) "n/a") (ne (lower $website) "none") }}
+{{ $hasEmail := and $email (ne (lower $email) "n/a") (ne (lower $email) "none") }}
+
+{{ if or $hasGithub $hasLinkedin $hasTwitter $hasBluesky $hasScholar $hasOrcid $hasWebsite $hasEmail }}
+<div class="social-links">
+  {{ if $hasGithub }}
+    {{ $url := cond (hasPrefix $github "http") $github (printf "https://github.com/%s" $github) }}
+    <a href="{{ $url }}" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+      <i class="fa-brands fa-github" aria-hidden="true"></i>
+    </a>
+  {{ end }}
+  {{ if $hasLinkedin }}
+    {{ $url := cond (hasPrefix $linkedin "http") $linkedin (printf "https://www.linkedin.com/in/%s/" (trim $linkedin "/")) }}
+    <a href="{{ $url }}" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+      <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+    </a>
+  {{ end }}
+  {{ if $hasTwitter }}
+    {{ $url := cond (hasPrefix $twitter "http") $twitter (printf "https://x.com/%s" (trim $twitter "@")) }}
+    <a href="{{ $url }}" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter" title="X / Twitter">
+      <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+    </a>
+  {{ end }}
+  {{ if $hasBluesky }}
+    {{ $url := cond (hasPrefix $bluesky "http") $bluesky (printf "https://bsky.app/profile/%s" (trim $bluesky "@")) }}
+    <a href="{{ $url }}" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Bluesky" title="Bluesky">
+      <i class="fa-brands fa-bluesky" aria-hidden="true"></i>
+    </a>
+  {{ end }}
+  {{ if $hasScholar }}
+    <a href="{{ $scholar }}" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" title="Google Scholar">
+      <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+    </a>
+  {{ end }}
+  {{ if $hasOrcid }}
+    {{ $url := cond (hasPrefix $orcid "http") $orcid (printf "https://orcid.org/%s" $orcid) }}
+    <a href="{{ $url }}" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="ORCID" title="ORCID">
+      <i class="fa-brands fa-orcid" aria-hidden="true"></i>
+    </a>
+  {{ end }}
+  {{ if $hasWebsite }}
+    <a href="{{ $website }}" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Website" title="Website">
+      <i class="fa-solid fa-globe" aria-hidden="true"></i>
+    </a>
+  {{ end }}
+  {{ if $hasEmail }}
+    <a href="mailto:{{ $email }}" class="social-link" aria-label="Email" title="{{ $email }}">
+      <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+    </a>
+  {{ end }}
+</div>
+{{ end }}

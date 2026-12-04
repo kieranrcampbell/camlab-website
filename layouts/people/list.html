@@ -1,103 +1,45 @@
 {{- define "main" -}}
 
-<!-- {{ $homepage := "Home" }} -->
-{{ with .Site.Menus.nav }}
-  {{ range first 1 . }}
-    {{ $homepage = .Name }}
-  {{ end }}
-{{ end }}
-
-
-<div class="container-fluid" style="margin-top:.5em">
-  <h4>Current Lab Members</h4>
-  <!-- Ranges through content/posts/*.md -->
-  {{ range .Pages.ByDate }}
-
-  {{ if ne .Params.alum "yes" }}
-  <div class="row">
-    <div class="col-xs-12 col-md-12" style="margin-bottom:1em">
-      <div class="card card-body">
-        <div class="row">
-          <div class="col-3">
-              <img src="/img/people/{{.Params.image}}" class="img-fluid" alt="{{.Title}}">
-          </div>
-          <div class="col-9">
-            <div class = "row">
-              <h5 class="card-title">{{.Title}} </h5>
-            </div>
-            <div class = "row">
-              <h6 class="card-subtitle mb-2">{{.Params.position}}</h6>
-            </div>
-            <div class="row">
-              <p class="card-text">
-                {{.Params.biography}}
-              </p>
-            </div>
-            <div class = "row-mb-6">
-              <!-- Social media badges here -->
-              <p> 
-                <center>
-                <a href="https://www.twitter.com/{{.Params.twitter}}"><i class="fa fa-twitter fa-2x"></i></a> &nbsp;&nbsp;
-                <a href="https://www.github.com/{{.Params.github}}"><i class="fa fa-github fa-2x"></i></a> &nbsp;&nbsp;
-                <a href="https://www.linkedin.com/in/{{.Params.linkedin}}/"><i class="fa fa-linkedin fa-2x" aria-hidden="true"></i></a> &nbsp;&nbsp;
-                    <a href="mailto:{{.Params.email}}"><i class="fa fa-envelope-o fa-2x" aria-hidden="true"></i></a> &nbsp;&nbsp;
-                </center>
-              </p>
-            </div>
+<section class="mb-5">
+  <h4 class="page-section-title">Current Lab Members</h4>
+  <div class="people-grid">
+    {{ range .Pages.ByDate }}
+      {{ if ne .Params.alum "yes" }}
+      <article class="card person-card">
+        <div class="person-header">
+          <img src="/img/people/{{ .Params.image }}" class="person-avatar" alt="{{ .Title }}" loading="lazy">
+          <div>
+            <h5 class="person-name">{{ .Title }}</h5>
+            <p class="person-position">{{ .Params.position }}</p>
           </div>
         </div>
-      </div>
-    </div>
+        <p class="person-bio">{{ .Params.biography }}</p>
+        {{ partial "person-social.html" . }}
+      </article>
+      {{ end }}
+    {{ end }}
   </div>
-  {{ end }}
-  {{ end }}
-</div>
+</section>
 
-
-<div class="container-fluid" style="margin-top:.5em">
-  <h4>Alumni</h4>
-  <!-- Ranges through content/posts/*.md -->
-  {{ range .Pages.ByDate }}
-
-  {{ if eq .Params.alum "yes" }}
-  <div class="row">
-    <div class="col-xs-12 col-md-12" style="margin-bottom:1em">
-      <div class="card card-body">
-        <div class="row">
-          <div class="col-3">
-              <img src="/img/people/{{.Params.image}}" class="img-fluid" alt="{{.Title}}">
-          </div>
-          <div class="col-9">
-            <div class = "row">
-              <h5 class="card-title">{{.Title}} </h5>
-            </div>
-            <div class = "row">
-              <h6 class="card-subtitle mb-2">{{.Params.position}}</h6>
-            </div>
-            <div class="row">
-              <p class="card-text">
-                {{.Params.biography}}
-              </p>
-            </div>
-            <div class = "row-mb-6">
-              <!-- Social media badges here -->
-              <p> 
-                <center>
-                <a href="https://www.twitter.com/{{.Params.twitter}}"><i class="fa fa-twitter fa-2x"></i></a> &nbsp;&nbsp;
-                <a href="https://www.github.com/{{.Params.github}}"><i class="fa fa-github fa-2x"></i></a> &nbsp;&nbsp;
-                <a href="https://www.linkedin.com/in/{{.Params.linkedin}}/"><i class="fa fa-linkedin fa-2x" aria-hidden="true"></i></a> &nbsp;&nbsp;
-                    <a href="mailto:{{.Params.email}}"><i class="fa fa-envelope-o fa-2x" aria-hidden="true"></i></a> &nbsp;&nbsp;
-                </center>
-              </p>
-            </div>
+<section>
+  <h4 class="page-section-title">Alumni</h4>
+  <div class="alumni-grid">
+    {{ range .Pages.ByDate }}
+      {{ if eq .Params.alum "yes" }}
+      <article class="card alumni-card">
+        <div class="person-header">
+          <img src="/img/people/{{ .Params.image }}" class="person-avatar" alt="{{ .Title }}" loading="lazy">
+          <div>
+            <h5 class="person-name">{{ .Title }}</h5>
+            <p class="person-position">{{ .Params.position }}</p>
           </div>
         </div>
-      </div>
-    </div>
+        <p class="person-bio">{{ .Params.biography }}</p>
+        {{ partial "person-social.html" . }}
+      </article>
+      {{ end }}
+    {{ end }}
   </div>
-  {{ end }}
-  {{ end }}
-</div>
-
+</section>
 
 {{- end -}}

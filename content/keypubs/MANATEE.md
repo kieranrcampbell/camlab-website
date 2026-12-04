@@ -1,5 +1,5 @@
 ---
-authors: Alina Selega and Kieran R Campbell
+authors: Alina Selega, Kieran R. Campbell
 date: '2023-03-20'
 journal: 'Transactions on Machine Learning Research'
 paper_url: https://openreview.net/pdf?id=QspAcsAyis

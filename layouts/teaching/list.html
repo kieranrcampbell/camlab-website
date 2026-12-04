@@ -1,0 +1,12 @@
+{{- define "main" -}}
+
+<div class="prose-container">
+  {{ with .Title }}
+  <h4 class="page-section-title">{{ . }}</h4>
+  {{ end }}
+  <div class="prose-card">
+    {{ .Content }}
+  </div>
+</div>
+
+{{- end -}}

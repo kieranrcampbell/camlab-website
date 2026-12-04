@@ -1,24 +1,9 @@
 {{- define "main" -}}
 
-<!-- <style>
-  body {
-    font-family: Helvetica, Open Sans, Segoe UI, sans-serif;
-    text-rendering: optimizeLegibility;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-</style> -->
-
-<!-- {{ $homepage := "Home" }} -->
-{{ with .Site.Menus.nav }}
-  {{ range first 1 . }}
-    {{ $homepage = .Name }}
+<div class="prose-container">
+  {{ with .Title }}
+  <h4 class="page-section-title">{{ . }}</h4>
   {{ end }}
-{{ end }}
-
-<!-- {{ partial "nav.html" . }} -->
-
-<div class="container" style="margin-top:1em">
   {{ .Content }}
 </div>
 

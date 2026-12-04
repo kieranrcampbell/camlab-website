@@ -13,10 +13,10 @@ pluralizelisttitles = false
 
 [params]
   description = "Campbell Lab Toronto - Machine Learning in Translational Biomedicine - Kieran R Campbell"
-  contentBackgroundColor = "#fff"
-  contentTextColor = "#212529"
-  contentLinkColor = "rgba(0, 77, 128, 1)"
-  contentLinkHoverColor = "#rgba(0, 77, 128, 0.8)"
+  contentBackgroundColor = "#f8fafc"
+  contentTextColor = "#1e293b"
+  contentLinkColor = "#004d80"
+  contentLinkHoverColor = "rgba(0, 77, 128, 0.8)"
   navbarBackgroundColor = "#ffffff"
   navbarLinkColor = "rgba(0, 0, 0, 1)"
   navbarLinkHoverColor = "rgba(0, 0, 0, 0.7)"

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+
+{{ partial "head.html" . }}
+
+<body class="d-flex flex-column min-vh-100">
+  {{ partial "nav.html" . }}
+
+  <main class="site-main flex-grow-1">
+    <div class="container">
+      {{ block "main" . }}{{ end }}
+    </div>
+  </main>
+
+  {{ partial "footer.html" . }}
+
+  {{ if eq .Site.Params.includeBootstrapJs true }}
+  <script src="/js/jquery-3.3.1.slim.min.js"></script>
+  <script src="/js/bootstrap.bundle.min.js"></script>
+  {{ end }}
+  {{ partial "google-analytics-async.html" . }}
+  {{ partial "mastodon-js.html" . }}
+  {{ partial "cookie-consent.html" . }}
+</body>
+
+</html>

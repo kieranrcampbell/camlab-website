@@ -1,98 +1,200 @@
 {{- define "main" -}}
 
-<div class="container-fluid" style="margin-top:1em; position: relative;" data-spy="scroll" data-target="#year-nav" data-offset="100">
+{{ $allPages := .Pages.ByDate.Reverse }}
+{{ $totalCount := len $allPages }}
+{{ $yearGroups := $allPages.GroupByDate "2006" }}
+{{ $journals := slice }}
+{{ range $allPages }}
+  {{ with .Params.journal }}
+    {{ if not (in $journals .) }}
+      {{ $journals = $journals | append . }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ $journals = sort $journals }}
 
-  <!-- Floating Year Navigation -->
-  <nav id="year-nav" class="navbar navbar-light bg-light" style="position: sticky; top: 60px; z-index: 100; margin-bottom: 2em; border-radius: 0.25rem;">
-    <nav class="nav nav-pills">
-      {{ range .Pages.ByDate.Reverse.GroupByDate "2006" }}
-        <a class="nav-link" href="#{{ .Key }}">{{ .Key }}</a>
+<div class="keypubs-page">
+
+  <h4 class="page-section-title">Key Publications</h4>
+
+  <!-- Sticky Filter Bar (Year / Journal) -->
+  <nav id="pub-filter-bar" class="year-nav-sticky" aria-label="Filter key publications">
+    <div class="pub-filter-header">
+      <div class="pub-mode-group">
+        <span class="pub-filter-label">Filter by</span>
+        <div class="pub-mode-toggle" role="tablist" aria-label="Filter mode">
+          <button type="button" class="pub-mode-btn active" data-mode="year" role="tab" aria-selected="true">Year</button>
+          <button type="button" class="pub-mode-btn" data-mode="journal" role="tab" aria-selected="false">Journal</button>
+        </div>
+      </div>
+      <span id="pub-filter-count" class="pub-filter-count">Showing {{ $totalCount }} of {{ $totalCount }} publications</span>
+    </div>
+
+    <div id="filter-pills-year" class="pub-filter-pills" role="group" aria-label="Filter by year">
+      <button type="button" class="pub-filter-pill active" data-filter-type="year" data-filter-value="all" aria-pressed="true">
+        All <span class="pub-pill-count">{{ $totalCount }}</span>
+      </button>
+      {{ range $yearGroups }}
+      <button type="button" class="pub-filter-pill" data-filter-type="year" data-filter-value="{{ .Key }}" aria-pressed="false">
+        {{ .Key }} <span class="pub-pill-count">{{ len .Pages }}</span>
+      </button>
       {{ end }}
-    </nav>
+    </div>
+
+    <div id="filter-pills-journal" class="pub-filter-pills d-none" role="group" aria-label="Filter by journal">
+      <button type="button" class="pub-filter-pill active" data-filter-type="journal" data-filter-value="all" aria-pressed="true">
+        All <span class="pub-pill-count">{{ $totalCount }}</span>
+      </button>
+      {{ range $journals }}
+      {{ $jCount := len (where $allPages "Params.journal" .) }}
+      <button type="button" class="pub-filter-pill" data-filter-type="journal" data-filter-value="{{ . }}" aria-pressed="false">
+        {{ . }} <span class="pub-pill-count">{{ $jCount }}</span>
+      </button>
+      {{ end }}
+    </div>
   </nav>
 
-  <h4>Key Publications</h4>
+  <!-- Publications grouped by year in reverse chronological order -->
+  {{ range $yearGroups }}
+  <section class="pub-year-group" data-year-group="{{ .Key }}">
+    <h5 id="{{ .Key }}" class="pub-year-heading">{{ .Key }}</h5>
 
-  <!-- Group keypubs by year in reverse chronological order -->
-  {{ range .Pages.ByDate.Reverse.GroupByDate "2006" }}
+    {{ range .Pages }}
+    <article class="card pub-card mb-4" data-year="{{ dateFormat "2006" .Params.date }}" data-journal="{{ .Params.journal }}">
+      <div class="row align-items-center">
+        <!-- Left column: Image (unframed) -->
+        <div class="col-md-6 mb-3 mb-md-0">
+          {{ if .Params.image }}
+            <img src="/img/keypubs/{{ .Params.image }}" class="img-fluid" alt="{{ .Title }}">
+          {{ else }}
+            <div class="bg-light d-flex align-items-center justify-content-center" style="height: 100%; min-height: 200px;">
+              <span class="text-muted">No image</span>
+            </div>
+          {{ end }}
+        </div>
 
-  <!-- Year heading with ID for anchor navigation -->
-  <h5 id="{{ .Key }}" style="margin-top:1.5em; margin-bottom:1em"><strong>{{ .Key }}</strong></h5>
-
-  <!-- Range through publications in this year -->
-  {{ range .Pages }}
-  <div class="row">
-    <div class="col-xs-12 col-md-12" style="margin-bottom:2em">
-      <div class="card card-body">
-        <div class="row">
-          <!-- Left column: Image -->
-          <div class="col-md-6">
-            {{ if .Params.image }}
-              <img src="/img/keypubs/{{.Params.image}}" class="img-fluid" alt="{{.Title}}">
-            {{ else }}
-              <!-- Placeholder if no image is provided -->
-              <div class="bg-light d-flex align-items-center justify-content-center" style="height: 100%; min-height: 200px;">
-                <span class="text-muted">No image</span>
-              </div>
-            {{ end }}
+        <!-- Right column: Publication details -->
+        <div class="col-md-6 d-flex flex-column">
+          <div class="pub-meta-row">
+            <span class="journal-badge">
+              <em>{{ .Params.journal }}</em>
+              {{ if .Params.date }}
+                <span>({{ dateFormat "2006" .Params.date }})</span>
+              {{ end }}
+            </span>
           </div>
 
-          <!-- Right column: Publication details -->
-          <div class="col-md-6">
-            <!-- Title (linked to paper) -->
-            <h5 class="card-title" style="margin-bottom:0.5em">
-              <a href="{{.Params.paper_url}}" target="_blank" rel="noopener noreferrer">{{.Title}}</a>
-            </h5>
+          <h5 class="pub-title">
+            <a href="{{ .Params.paper_url }}" target="_blank" rel="noopener noreferrer">{{ .Title }}</a>
+          </h5>
 
-            <!-- Authors -->
-            <p class="card-text" style="margin-bottom:0.75em">
-              {{.Params.authors}}
-            </p>
+          <p class="pub-authors">
+            {{ .Params.authors }}
+          </p>
 
-            <!-- Journal and Year (highlighted) -->
-            <h6 class="card-subtitle" style="margin-bottom:0.75em">
-              <strong><em>{{.Params.journal}}</em></strong>
-              {{ if .Params.date }}
-                <strong>({{ dateFormat "2006" .Params.date }})</strong>
-              {{ end }}
-            </h6>
+          {{ if .Params.abstract }}
+          <p class="card-text">
+            {{ .Params.abstract }}
+          </p>
+          {{ end }}
 
-            <!-- Abstract -->
-            {{ if .Params.abstract }}
-            <p class="card-text">
-              {{.Params.abstract}}
-            </p>
+          <div class="pub-actions">
+            {{ with .Params.paper_url }}
+            <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="pub-action-btn">
+              Read paper <i class="fa-solid fa-arrow-up-right-from-square fa-xs" aria-hidden="true"></i>
+            </a>
+            {{ end }}
+            {{ with .Params.tool_url }}
+            <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="pub-action-btn pub-action-btn--secondary">
+              <i class="fa-solid fa-globe fa-xs" aria-hidden="true"></i> Web tool
+            </a>
+            {{ end }}
+            {{ with .Params.code_url }}
+            <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="pub-action-btn pub-action-btn--secondary">
+              <i class="fa-brands fa-github fa-xs" aria-hidden="true"></i> Code
+            </a>
             {{ end }}
           </div>
         </div>
       </div>
-    </div>
-  </div>
-  {{ end }}
+    </article>
+    {{ end }}
+  </section>
   {{ end }}
 </div>
 
-<!-- ScrollSpy and Smooth Scroll JavaScript -->
 <script>
-  // Smooth scroll to anchor links
-  document.querySelectorAll('#year-nav a').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-      e.preventDefault();
-      const targetId = this.getAttribute('href').substring(1);
-      const targetElement = document.getElementById(targetId);
-      if (targetElement) {
-        window.scrollTo({
-          top: targetElement.offsetTop - 100,
-          behavior: 'smooth'
-        });
-      }
-    });
-  });
+  (function () {
+    const modeButtons = document.querySelectorAll('.pub-mode-btn');
+    const yearPillsWrap = document.getElementById('filter-pills-year');
+    const journalPillsWrap = document.getElementById('filter-pills-journal');
+    const allPills = document.querySelectorAll('.pub-filter-pill');
+    const yearGroups = document.querySelectorAll('.pub-year-group');
+    const pubCards = document.querySelectorAll('.pub-card');
+    const countLabel = document.getElementById('pub-filter-count');
+    const totalCount = pubCards.length;
 
-  // Initialize ScrollSpy when document is ready
-  $(document).ready(function() {
-    $('body').scrollspy({ target: '#year-nav', offset: 100 });
-  });
+    let currentMode = 'year';
+    let activeValue = 'all';
+
+    function applyFilter() {
+      let visibleCount = 0;
+
+      pubCards.forEach(card => {
+        const cardVal = currentMode === 'year' ? card.dataset.year : card.dataset.journal;
+        const matches = activeValue === 'all' || cardVal === activeValue;
+        card.classList.toggle('d-none', !matches);
+        if (matches) visibleCount += 1;
+      });
+
+      yearGroups.forEach(group => {
+        const hasVisible = group.querySelector('.pub-card:not(.d-none)') !== null;
+        group.classList.toggle('d-none', !hasVisible);
+      });
+
+      const noun = visibleCount === 1 ? 'publication' : 'publications';
+      countLabel.textContent = `Showing ${visibleCount} of ${totalCount} ${noun}`;
+
+      allPills.forEach(pill => {
+        if (pill.dataset.filterType === currentMode) {
+          const isActive = pill.dataset.filterValue === activeValue;
+          pill.classList.toggle('active', isActive);
+          pill.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        }
+      });
+    }
+
+    modeButtons.forEach(btn => {
+      btn.addEventListener('click', function () {
+        const nextMode = this.dataset.mode;
+        if (nextMode === currentMode) return;
+        currentMode = nextMode;
+        activeValue = 'all';
+
+        modeButtons.forEach(b => {
+          const active = b.dataset.mode === currentMode;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+
+        yearPillsWrap.classList.toggle('d-none', currentMode !== 'year');
+        journalPillsWrap.classList.toggle('d-none', currentMode !== 'journal');
+        applyFilter();
+      });
+    });
+
+    allPills.forEach(pill => {
+      pill.addEventListener('click', function () {
+        const val = this.dataset.filterValue;
+        if (val !== 'all' && val === activeValue) {
+          activeValue = 'all';
+        } else {
+          activeValue = val;
+        }
+        applyFilter();
+      });
+    });
+  })();
 </script>
 
 {{- end -}}

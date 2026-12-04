@@ -1,5 +1,5 @@
 ---
-authors: Hassaan Maan, Lin Zhang, Chengxin Yu, Michael Geuenich, Kieran R. Campbell, and Bo Wang. 
+authors: Hassaan Maan, Lin Zhang, Chengxin Yu, Michael J. Geuenich, Kieran R. Campbell, Bo Wang
 date: '2024-03-01'
 journal: Nature Biotechnology
 paper_url: https://www.nature.com/articles/s41587-023-02097-9
