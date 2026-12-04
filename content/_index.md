@@ -1,4 +1,4 @@
-<div class="prose-container home-lead">
+<div class="home-lead">
 
 The Campbell Lab works on a diverse set of problems at the intersection of machine learning and biomedical research. We are based in Toronto's Discovery District at the [Lunenfeld-Tanenbaum Research Institute of Sinai Health System](http://www.lunenfeld.ca/researchers/campbell) and the Departments of [Molecular Genetics](http://www.moleculargenetics.utoronto.ca/) and [Statistical Sciences](https://www.statistics.utoronto.ca/) at the University of Toronto.
 
