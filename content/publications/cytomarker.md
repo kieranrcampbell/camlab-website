@@ -1,7 +1,7 @@
 ---
-authors: Watson, Matthew, Simon Latour, Golnaz Abazari, Michael J. Geuenich, Eunice Poon, Ruonan Cao, Miralem Mrkonjic, Alison P. McGuigan, Hartland W. Jackson, and Kieran R. Campbell.
-date: '2024-10-18'
-journal: bioRxiv
-paper_url: https://www.biorxiv.org/content/10.1101/2024.10.15.618479v1
+authors: Matthew Watson, Simon Latour, Golnaz Abazari, Michael J. Geuenich, Eunice Poon, Ruonan Cao, Aleksandra Fomina, Miralem Mrkonjic, Alison P. McGuigan, Hartland W. Jackson, Kieran R Campbell
+date: '2026-12-02'
+journal: Cell Reports Methods
+paper_url: https://doi.org/10.1016/j.crmeth.2026.101674
 title: "Interactive design and validation of antibody panels using single-cell RNA-seq atlases"
 ---
